@@ -1,0 +1,226 @@
+/* =========================================================
+   Espressoria - MENIUL
+   Fisier generat din resurse/scss/nav.scss (nu se editeaza direct)
+   ========================================================= */
+/* ---------- variabile Sass (valori care se repeta) ---------- */
+/* ---------- variabile CSS care depind de tema cromatica ---------- */
+body {
+  --meniu-fundal: var(--ciocolata);
+  --meniu-text: var(--crema);
+  --meniu-fundal-hover: var(--cafea);
+  --meniu-text-hover: var(--caramel-deschis);
+  --meniu-umbra: var(--caramel);
+  --submeniu-fundal: var(--spuma);
+  --submeniu-text: var(--ciocolata);
+  --submeniu-fundal-hover: var(--crema);
+  --meniu-sageata: var(--scortisoara);
+}
+
+/* ---------- placeholder-e pentru @extend ---------- */
+nav .meniu > li > a, nav .meniu > li > .optiune {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.6rem;
+  padding: 0 1rem;
+  color: var(--meniu-text);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: box-shadow 0.4s, color 0.4s, background-color 0.4s;
+}
+nav .meniu > li > a:hover, nav .meniu > li > .optiune:hover {
+  box-shadow: inset 0 0 1rem var(--meniu-umbra);
+  color: var(--meniu-text-hover);
+  background-color: var(--meniu-fundal-hover);
+}
+
+nav #hamburger .bara {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 0.3rem;
+  border-radius: 0.3rem;
+  background-color: var(--meniu-text);
+}
+
+/* ===================== ECRAN MARE ===================== */
+nav {
+  position: relative;
+}
+nav #ch-meniu, nav #hamburger {
+  display: none;
+}
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav .meniu {
+  display: flex;
+  gap: 0.4rem;
+}
+nav .meniu > li {
+  position: relative;
+}
+nav .meniu > li > ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  min-width: 11rem;
+  padding: 0.3rem 0;
+  background-color: var(--submeniu-fundal);
+  border: 1px solid var(--meniu-umbra);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.3rem 0.8rem var(--umbra);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s;
+}
+nav .meniu > li:hover > ul {
+  transform: scaleY(1);
+}
+nav .meniu ul a {
+  position: relative;
+  display: block;
+  padding: 0.45rem 1rem 0.45rem 1.6rem;
+  color: var(--submeniu-text);
+  text-decoration: none;
+  transition: background-color 0.4s;
+}
+nav .meniu ul a::before {
+  content: "▶";
+  position: absolute;
+  left: 0.4rem;
+  top: 50%;
+  font-size: 0.7em;
+  color: var(--meniu-sageata);
+  opacity: 0;
+  transform: translate(-1rem, -50%);
+  transition: transform 0.4s, opacity 0.4s;
+}
+nav .meniu ul a:hover {
+  background-color: var(--submeniu-fundal-hover);
+}
+nav .meniu ul a:hover::before {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* ===================== ECRAN MEDIU ===================== */
+@media screen and (max-width: 1000px) {
+  nav .meniu {
+    font-size: 0.9rem;
+  }
+  nav .meniu > li > ul {
+    left: auto;
+    right: 0;
+  }
+  nav .meniu > li > a .text-meniu, nav .meniu > li > .optiune .text-meniu {
+    display: none;
+  }
+  nav .meniu > li > a i, nav .meniu > li > .optiune i {
+    font-size: 1.2rem;
+  }
+}
+/* ===================== ECRAN MIC (hamburger) ===================== */
+@keyframes aparitie-bara {
+  0% {
+    opacity: 0;
+    transform: scaleX(0) rotate(0deg);
+    background-color: var(--meniu-sageata);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleX(1.3) rotate(15deg);
+    background-color: var(--meniu-umbra);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1) rotate(0deg);
+    background-color: var(--meniu-text);
+  }
+}
+@keyframes aparitie-meniu {
+  0% {
+    transform: scaleY(0);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+@media screen and (max-width: 700px) {
+  header {
+    flex-wrap: nowrap;
+  }
+  nav #hamburger {
+    display: block;
+    position: relative;
+    width: 2.2rem;
+    height: 1.5rem;
+    cursor: pointer;
+  }
+  nav #hamburger .bara {
+    animation: aparitie-bara 1s ease-out both;
+  }
+  nav #hamburger .bara:nth-child(1) {
+    top: 0rem;
+    animation-delay: 0ms;
+  }
+  nav #hamburger .bara:nth-child(2) {
+    top: 0.6rem;
+    animation-delay: 300ms;
+  }
+  nav #hamburger .bara:nth-child(3) {
+    top: 1.2rem;
+    animation-delay: 600ms;
+  }
+  nav .meniu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 30;
+    flex-direction: column;
+    gap: 0;
+    width: 14rem;
+    padding: 0.3rem;
+    background-color: var(--meniu-fundal);
+    border: 1px solid var(--meniu-umbra);
+    border-radius: 0.5rem;
+    box-shadow: 0 0.4rem 1rem var(--umbra);
+    transform-origin: top right;
+  }
+  nav .meniu > li > a .text-meniu, nav .meniu > li > .optiune .text-meniu {
+    display: inline;
+  }
+  nav .meniu > li:first-child > a .text-meniu {
+    display: none;
+  }
+  nav .meniu > li > ul {
+    position: static;
+    display: none;
+    transform: none;
+    box-shadow: none;
+    margin: 0 0.3rem 0.3rem;
+  }
+  nav .meniu > li:hover > ul {
+    display: block;
+    animation: aparitie-meniu 0.4s ease-out;
+    transform-origin: top;
+  }
+  nav .meniu ul a {
+    padding-left: 1rem;
+  }
+  nav .meniu ul a::before {
+    display: none;
+  }
+  nav .meniu ul a:hover {
+    box-shadow: inset 0 0 0.8rem var(--meniu-umbra);
+  }
+  nav #ch-meniu:checked ~ .meniu {
+    display: flex;
+    animation: aparitie-meniu 0.4s ease-out;
+  }
+}

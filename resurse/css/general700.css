@@ -26,8 +26,9 @@ main {
 h1 { font-size: 1.9rem; }
 #bun-venit h2 { font-size: 1.6rem; }
 
-/* animatiile sunt oprite pe ecran mic (iconul animat e cerut separat) */
-body *:not(.fa-beat) { animation: none !important; }
+/* animatiile din continut sunt oprite pe ecran mic
+   (cele din header - iconul animat si meniul - sunt cerute separat) */
+main * { animation: none !important; }
 #diverse > section:hover { transform: none; }
 
 /* tabelul: fara spatiu intre celule si cu scroll doar in container */

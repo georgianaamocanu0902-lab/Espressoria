@@ -1,0 +1,251 @@
+/* =========================================================
+   Espressoria - MENIUL (scris in Sass, compilat in ../css/nav.css)
+   ========================================================= */
+
+/* ---------- variabile Sass (valori care se repeta) ---------- */
+$durata-tranzitie: 0.4s;
+$inaltime-optiune: 2.6rem;
+$latime-submeniu: 11rem;
+$rotunjire-meniu: 0.5rem;
+$spatiu-sageata: 1.6rem;
+
+// hamburger
+$nr-bare: 3;
+$inaltime-bara: 0.3rem;
+$distanta-bare: 0.6rem;
+$intarziere-bara: 300ms;
+
+/* ---------- variabile CSS care depind de tema cromatica ---------- */
+body {
+    --meniu-fundal: var(--ciocolata);
+    --meniu-text: var(--crema);
+    --meniu-fundal-hover: var(--cafea);
+    --meniu-text-hover: var(--caramel-deschis);
+    --meniu-umbra: var(--caramel);
+    --submeniu-fundal: var(--spuma);
+    --submeniu-text: var(--ciocolata);
+    --submeniu-fundal-hover: var(--crema);
+    --meniu-sageata: var(--scortisoara);
+}
+
+/* ---------- placeholder-e pentru @extend ---------- */
+
+// stilul comun al optiunilor principale (si linkuri <a>, si <div>-ul "Cafeneaua")
+%optiune-meniu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: $inaltime-optiune;
+    padding: 0 1rem;
+    color: var(--meniu-text);
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: $rotunjire-meniu;
+    transition: box-shadow $durata-tranzitie, color $durata-tranzitie,
+                background-color $durata-tranzitie;
+
+    &:hover {
+        box-shadow: inset 0 0 1rem var(--meniu-umbra);   // umbra interna care apare treptat
+        color: var(--meniu-text-hover);
+        background-color: var(--meniu-fundal-hover);
+    }
+}
+
+// stilul comun al barelor din hamburger
+%bara-hamburger {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: $inaltime-bara;
+    border-radius: $inaltime-bara;
+    background-color: var(--meniu-text);
+}
+
+/* ===================== ECRAN MARE ===================== */
+nav {
+    position: relative;
+
+    // checkbox-ul si hamburgerul apar doar pe ecran mic
+    #ch-meniu, #hamburger { display: none; }
+
+    // barele hamburgerului (@extend nu se poate face din interiorul unui @media)
+    #hamburger .bara { @extend %bara-hamburger; }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .meniu {
+        display: flex;
+        gap: 0.4rem;
+
+        > li {
+            position: relative;
+
+            > a  { @extend %optiune-meniu; }
+            > .optiune { @extend %optiune-meniu; }
+
+            // submeniul se deschide scalandu-se pe verticala, de la 0 la inaltimea totala
+            > ul {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 20;
+                min-width: $latime-submeniu;
+                padding: 0.3rem 0;
+                background-color: var(--submeniu-fundal);
+                border: 1px solid var(--meniu-umbra);
+                border-radius: $rotunjire-meniu;
+                box-shadow: 0 0.3rem 0.8rem var(--umbra);
+                transform: scaleY(0);
+                transform-origin: top;
+                transition: transform $durata-tranzitie;
+            }
+
+            &:hover > ul { transform: scaleY(1); }
+        }
+
+        // optiunile din submeniu: sageata glisează de la stanga spre optiune
+        ul a {
+            position: relative;
+            display: block;
+            padding: 0.45rem 1rem 0.45rem $spatiu-sageata;
+            color: var(--submeniu-text);
+            text-decoration: none;
+            transition: background-color $durata-tranzitie;
+
+            &::before {
+                content: "\25B6";              // caracterul ▶
+                position: absolute;
+                left: 0.4rem;
+                top: 50%;
+                font-size: 0.7em;
+                color: var(--meniu-sageata);
+                opacity: 0;
+                transform: translate(-1rem, -50%);
+                transition: transform $durata-tranzitie, opacity $durata-tranzitie;
+            }
+
+            &:hover {
+                background-color: var(--submeniu-fundal-hover);
+
+                &::before {
+                    opacity: 1;
+                    transform: translate(0, -50%);
+                }
+            }
+        }
+    }
+}
+
+/* ===================== ECRAN MEDIU ===================== */
+@media screen and (max-width: 1000px) {
+    nav .meniu {
+        font-size: 0.9rem;                 // textul se face mai mic
+
+        // submeniurile se deschid spre stanga, ca sa nu iasa din pagina
+        > li > ul {
+            left: auto;
+            right: 0;
+        }
+
+        > li > a, > li > .optiune {
+            .text-meniu { display: none; }  // raman doar iconurile
+            i { font-size: 1.2rem; }
+        }
+    }
+}
+
+/* ===================== ECRAN MIC (hamburger) ===================== */
+@keyframes aparitie-bara {
+    0%   { opacity: 0;   transform: scaleX(0) rotate(0deg);   background-color: var(--meniu-sageata); }
+    50%  { opacity: 0.6; transform: scaleX(1.3) rotate(15deg); background-color: var(--meniu-umbra); }
+    100% { opacity: 1;   transform: scaleX(1) rotate(0deg);   background-color: var(--meniu-text); }
+}
+
+@keyframes aparitie-meniu {
+    0%   { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+}
+
+@media screen and (max-width: 700px) {
+    header { flex-wrap: nowrap; }
+
+    nav {
+        #hamburger {
+            display: block;
+            position: relative;
+            width: 2.2rem;
+            height: $inaltime-bara + ($nr-bare - 1) * $distanta-bare;
+            cursor: pointer;
+
+            .bara { animation: aparitie-bara 1s ease-out both; }
+
+            // fiecare bara e pozitionata mai jos si porneste animatia mai tarziu
+            @for $i from 1 through $nr-bare {
+                .bara:nth-child(#{$i}) {
+                    top: ($i - 1) * $distanta-bare;
+                    animation-delay: ($i - 1) * $intarziere-bara;
+                }
+            }
+        }
+
+        // meniul e ascuns si apare (scalat) sub hamburger cand e bifat checkbox-ul
+        .meniu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 0.6rem);
+            right: 0;
+            z-index: 30;
+            flex-direction: column;
+            gap: 0;
+            width: 14rem;
+            padding: 0.3rem;
+            background-color: var(--meniu-fundal);
+            border: 1px solid var(--meniu-umbra);
+            border-radius: $rotunjire-meniu;
+            box-shadow: 0 0.4rem 1rem var(--umbra);
+            transform-origin: top right;
+
+            > li {
+                > a, > .optiune {
+                    .text-meniu { display: inline; }
+                }
+
+                // prima optiune (Acasa) devine doar iconul casuta
+                &:first-child > a .text-meniu { display: none; }
+
+                // submeniul se deschide sub optiune, in interiorul meniului
+                > ul {
+                    position: static;
+                    display: none;
+                    transform: none;
+                    box-shadow: none;
+                    margin: 0 0.3rem 0.3rem;
+                }
+
+                &:hover > ul {
+                    display: block;
+                    animation: aparitie-meniu $durata-tranzitie ease-out;
+                    transform-origin: top;
+                }
+            }
+
+            // fara sageata pe ecran mic, doar umbra
+            ul a {
+                padding-left: 1rem;
+
+                &::before { display: none; }
+
+                &:hover { box-shadow: inset 0 0 0.8rem var(--meniu-umbra); }
+            }
+        }
+
+        #ch-meniu:checked ~ .meniu {
+            display: flex;
+            animation: aparitie-meniu $durata-tranzitie ease-out;
+        }
+    }
+}

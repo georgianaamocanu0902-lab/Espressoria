@@ -78,40 +78,6 @@ header {
 header h1 { color: var(--crema); }
 header h1 i { color: var(--caramel); }
 
-nav ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-nav li { position: relative; }
-nav a {
-    display: block;
-    padding: 0.4em 0.8em;
-    color: var(--crema);
-    text-decoration: none;
-    border-radius: 0.5rem;
-    transition: background-color 0.3s;
-}
-nav a:hover { background-color: var(--cafea); }
-
-/* submeniul apare la hover */
-nav ul ul {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    z-index: 5;
-    flex-direction: column;
-    gap: 0;
-    min-width: 10rem;
-    background-color: var(--ciocolata);
-    border: 1px solid var(--caramel);
-    border-radius: 0.5rem;
-}
-nav li:hover > ul { display: flex; }
 
 /* ===================== GRID (main) ===================== */
 main {
@@ -321,6 +287,10 @@ footer a { color: var(--caramel-deschis); }
 footer i { color: var(--caramel); }
 address { font-style: normal; margin-bottom: 1em; }
 
+/* ===================== BANNER SI WATERMARK ===================== */
+#banner { font-size: 0.85rem; font-style: italic; }
+#watermark { display: none; }   /* apare doar la printare */
+
 /* ===================== LINK TOP ===================== */
 #link-top {
     position: fixed;
@@ -330,8 +300,8 @@ address { font-style: normal; margin-bottom: 1em; }
     display: flex;               /* sageata centrata orizontal si vertical */
     align-items: center;
     justify-content: center;
-    width: 3.2rem;
-    height: 3.6rem;
+    width: 3.6rem;
+    height: 4rem;
     text-decoration: none;
     background-color: var(--crema);
     border: 3px solid var(--cafea);
@@ -344,7 +314,7 @@ address { font-style: normal; margin-bottom: 1em; }
 #sageata {
     display: block;
     font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;  /* font care are caracterul sageata */
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     line-height: 1;
     color: var(--cafea);
     transform: rotate(180deg);          /* intoarcem sageata ca sa arate in sus */
@@ -352,7 +322,7 @@ address { font-style: normal; margin-bottom: 1em; }
 }
 #link-top:hover {
     opacity: 1;
-    background-color: var(--caramel-deschis);
+    background-color: var(--caramel);
 }
 #link-top:hover #sageata {
     transform: rotate(180deg) scale(1.4);

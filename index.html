@@ -27,28 +27,43 @@
         <link rel="stylesheet" href="resurse/css/general.css" type="text/css">
         <link rel="stylesheet" href="resurse/css/general1000.css" type="text/css" media="screen and (max-width:1000px)">
         <link rel="stylesheet" href="resurse/css/general700.css" type="text/css" media="screen and (max-width:700px)">
+        <!-- meniul (scris in Sass: resurse/scss/nav.scss, compilat in nav.css) -->
+        <link rel="stylesheet" href="resurse/css/nav.css" type="text/css">
+        <!-- stilul pentru printare -->
+        <link rel="stylesheet" href="resurse/css/print.css" type="text/css" media="print">
     </head>
     <body>
 
     <header id="antet">
         <h1><i class="fa-solid fa-mug-hot fa-beat"></i> Espressoria</h1>
         <nav>
-            <ul>
-                <li><a href="/">Acasă</a>
+            <!-- pe ecran mic: checkbox-ul deschide/inchide meniul, iar label-ul e iconul hamburger -->
+            <input type="checkbox" id="ch-meniu">
+            <label for="ch-meniu" id="hamburger" title="Deschide meniul">
+                <span class="bara"></span>
+                <span class="bara"></span>
+                <span class="bara"></span>
+            </label>
+            <ul class="meniu">
+                <li><a href="/"><i class="fa-solid fa-house"></i><span class="text-meniu">Acasă</span></a>
                     <ul>
                         <li><a href="#bun-venit">Bun venit</a></li>
+                        <li><a href="#program">Program</a></li>
                         <li><a href="#oferte">Oferte</a></li>
                         <li><a href="#produse">Produse</a></li>
-                        <li><a href="#program">Program</a></li>
                         <li><a href="#evenimente">Evenimente</a></li>
                         <li><a href="#galerie">Galerie</a></li>
                         <li><a href="#video">Video</a></li>
                         <li><a href="#intrebari">Întrebări</a></li>
                     </ul>
                 </li>
-                <li><a href="/meniu">Meniu</a></li>
-                <li><a href="/magazin">Magazin</a></li>
-                <li><a href="/contact">Despre și contact</a></li>
+                <li><div class="optiune"><i class="fa-solid fa-mug-saucer"></i><span class="text-meniu">Cafeneaua</span></div>
+                    <ul>
+                        <li><a href="/meniu">Meniu</a></li>
+                        <li><a href="/magazin">Magazin</a></li>
+                    </ul>
+                </li>
+                <li><a href="/contact"><i class="fa-solid fa-users"></i><span class="text-meniu">Despre și contact</span></a></li>
             </ul>
         </nav>
     </header>
@@ -260,8 +275,15 @@
             WhatsApp: <a href="https://wa.me/40721123456" target="_blank">scrie-ne pe WhatsApp</a>
         </address>
         <p><small>&copy; Espressoria. Pagină creată pe <time datetime="2026-12-05">5 decembrie 2026</time>.</small></p>
+        <p id="banner">Acesta este un proiect școlar!</p>
         <a id="link-top" href="#antet" title="Înapoi la începutul paginii"><span id="sageata">&#129081;</span></a>
     </footer>
+
+    <!-- watermark-ul apare doar la printare -->
+    <div id="watermark">
+        <p>Mocanu</p>
+        <p>Aurelia Georgiana</p>
+    </div>
 
     </body>
 </html>

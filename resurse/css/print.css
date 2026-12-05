@@ -1,0 +1,151 @@
+/* =========================================================
+   Espressoria - stilul pentru PRINTARE
+   (inclus in index.html cu media="print")
+   ========================================================= */
+
+body {
+    --culoare-print: black;
+    --culoare-watermark: rgba(0, 0, 0, 0.3);   /* opacitatea e pe culoare, nu pe element */
+    --spatiere-pagina: 0;
+
+    position: static;
+    padding: 0;
+    background-color: transparent;
+    color: var(--culoare-print);
+}
+
+/* tot textul devine negru (unele zone aveau text deschis pe fundal inchis) */
+body * {
+    color: var(--culoare-print) !important;
+}
+
+/* 7. margini diferite pentru paginile din stanga si din dreapta */
+@page :left {
+    margin-left: 2cm;
+    margin-right: 1cm;
+}
+@page :right {
+    margin-left: 1cm;
+    margin-right: 2cm;
+}
+
+/* zonele nu mai au fundal, umbra sau colturi rotunjite */
+header, footer, main > section, #diverse, #diverse > section {
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* 1. bannerul: dreapta-sus pe prima pagina, border negru dublu, jumatate din latimea continutului */
+#banner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    margin: 0;
+    padding: 0.3cm;
+    box-sizing: border-box;
+    border: 4px double var(--culoare-print);
+    text-align: center;
+    font-size: 12pt;
+    font-style: normal;
+}
+
+/* 2. ascundem media si ce depinde de ele + linkul catre inceputul paginii */
+img, picture, figure, figcaption, video, audio, iframe, object, embed,
+#galerie a:has(img), .taburi-iframe, #link-top {
+    display: none;
+}
+
+/* 3. gridul devine block, ca sa nu apara celule taiate intre pagini */
+main, #diverse {
+    display: block;
+}
+main > section, #diverse > section {
+    margin-bottom: 0.5cm;
+}
+
+/* 4. toate linkurile apar ca text normal */
+a, a:visited {
+    color: var(--culoare-print);
+    text-decoration: none;
+}
+
+/* 5. titlul centrat pe prima pagina, sub el meniul ca lista, apoi page break */
+header {
+    display: block;
+    padding: 2.5cm 0 0 0;      /* lasam loc bannerului din dreapta-sus */
+    border: none;
+    break-after: page;
+    page-break-after: always;
+}
+header h1 {
+    text-align: center;
+    color: var(--culoare-print);
+}
+header h1 i { display: none; }
+
+nav #hamburger, nav #ch-meniu { display: none; }
+nav ul {
+    display: block;
+    list-style-type: disc;
+    padding-left: 1.5em;
+}
+nav .meniu {
+    display: block;
+}
+nav .meniu > li > ul {
+    position: static;
+    display: block;
+    transform: none;
+    border: none;
+    box-shadow: none;
+    background-color: transparent;
+    list-style-type: circle;
+    padding-left: 1.5em;
+}
+nav .meniu > li > a, nav .meniu > li > .optiune {
+    display: inline;
+    height: auto;
+    padding: 0;
+    color: var(--culoare-print);
+    box-shadow: none;
+    background-color: transparent;
+}
+nav .meniu i { display: none; }
+nav .meniu .text-meniu { display: inline; }
+nav .meniu ul a {
+    display: inline;
+    padding: 0;
+    color: var(--culoare-print);
+}
+nav .meniu ul a::before { display: none; }
+
+/* page break inaintea footerului */
+footer {
+    break-before: page;
+    page-break-before: always;
+    color: var(--culoare-print);
+}
+
+/* 6. watermark pe fiecare pagina: 60% latime, 10% inaltime, centrat */
+#watermark {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 45%;
+    left: 20%;
+    width: 60%;
+    height: 10%;
+    color: var(--culoare-watermark) !important;
+    font-size: 26pt;
+    font-weight: bold;
+    line-height: 1.1;
+    text-align: center;
+}
+#watermark p {
+    margin: 0;
+    color: var(--culoare-watermark) !important;
+}
