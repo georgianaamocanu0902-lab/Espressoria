@@ -1,0 +1,359 @@
+/* =========================================================
+   Espressoria - stiluri generale (ecran mare)
+   ========================================================= */
+
+/* textul: doar html primeste px, restul in rem/em */
+html {
+    font-size: 18px;
+    transition: font-size 0.5s ease;   /* scrisul creste/descreste treptat */
+    scroll-behavior: smooth;
+}
+
+body {
+    /* ---- schema cromatica analoga, din Adobe Color ---- */
+    /* ordinea din Adobe: #704638, #705938, #6F4E37 (mijloc), #703C38, #706038 */
+    --scortisoara: #704638;
+    --aluna: #705938;
+    --cafea: #6F4E37;          /* culoarea principala (mijloc) */
+    --visiniu: #703C38;
+    --masline: #706038;
+
+    /* nuante in armonie cu schema (mai inchise / mai deschise) */
+    --ciocolata: #3E2A1E;      /* cafea, mai inchisa */
+    --caramel: #C08B4F;        /* aluna, mai deschisa */
+    --caramel-deschis: #E8CFA9;/* aluna, foarte deschisa */
+    --crema: #F5E9D7;          /* crem */
+    --spuma: #FBF6EE;          /* alb-crem (spuma laptelui) */
+    --umbra: rgba(62, 42, 30, 0.25);
+
+    /* ---- rolul culorilor ---- */
+    --culoare-fundal: var(--crema);
+    --culoare-fundal-zona: var(--spuma);
+    --culoare-fundal-poster: var(--cafea);
+    --culoare-text: var(--ciocolata);
+    --culoare-text-deschis: var(--spuma);
+    --culoare-titlu: var(--cafea);
+    --culoare-border: var(--caramel);
+    --culoare-highlight: var(--caramel-deschis);
+    --culoare-link: var(--visiniu);
+
+    /* ---- spatieri ---- */
+    --spatiere-pagina: 5rem;    /* stanga si dreapta paginii */
+    --spatiere-grid: 1.5rem;    /* gap intre zonele gridului */
+    --spatiere-interna: 1.25rem;/* padding in zone (acelasi peste tot) */
+    --rotunjire: 1rem;
+
+    margin: 0;
+    padding-left: var(--spatiere-pagina);
+    padding-right: var(--spatiere-pagina);
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    font-family: "Montserrat", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: "Lora", Georgia, serif;
+    color: var(--culoare-titlu);
+    line-height: 1.25;
+}
+h1 { font-size: 2.4rem; margin: 0; }
+h2 { font-size: 1.5rem; margin-top: 0; }
+h3 { font-size: 1.15rem; color: var(--aluna); }
+
+a { color: var(--culoare-link); }
+
+/* ===================== HEADER ===================== */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: var(--spatiere-interna);
+    background-color: var(--ciocolata);
+    border-radius: 0 0 var(--rotunjire) var(--rotunjire);
+    box-shadow: 0 0.3rem 0.8rem var(--umbra);
+}
+header h1 { color: var(--crema); }
+header h1 i { color: var(--caramel); }
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+nav li { position: relative; }
+nav a {
+    display: block;
+    padding: 0.4em 0.8em;
+    color: var(--crema);
+    text-decoration: none;
+    border-radius: 0.5rem;
+    transition: background-color 0.3s;
+}
+nav a:hover { background-color: var(--cafea); }
+
+/* submeniul apare la hover */
+nav ul ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 5;
+    flex-direction: column;
+    gap: 0;
+    min-width: 10rem;
+    background-color: var(--ciocolata);
+    border: 1px solid var(--caramel);
+    border-radius: 0.5rem;
+}
+nav li:hover > ul { display: flex; }
+
+/* ===================== GRID (main) ===================== */
+main {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas:
+        "z1 z1 z1 z1"
+        "z2 z2 z3 z3"
+        "z2 z2 z4 z4"
+        "z5 z6 z6 z7"
+        "z8 z8 z8 z8";
+    gap: var(--spatiere-grid);
+    margin: var(--spatiere-grid) 0;
+}
+
+#bun-venit          { grid-area: z1; }
+#program            { grid-area: z2; }
+#calendar           { grid-area: z3; }
+#anunturi           { grid-area: z4; }
+#utilizatori-online { grid-area: z5; }
+#statistici         { grid-area: z6; }
+#date-server        { grid-area: z7; }
+#diverse            { grid-area: z8; }
+
+/* min-width: 0 ca nimic sa nu iasa din grid */
+main > * { min-width: 0; }
+
+/* izolarea vizuala a zonelor: fundal, border, colturi rotunjite, umbra */
+main > section,
+#diverse > section {
+    padding: var(--spatiere-interna);
+    background-color: var(--culoare-fundal-zona);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--rotunjire);
+    box-shadow: 0 0.2rem 0.6rem var(--umbra);
+}
+
+/* ===================== ZONA 1 - prezentare (F-pattern) ===================== */
+#bun-venit {
+    background-color: var(--culoare-fundal-poster);
+    color: var(--culoare-text-deschis);
+    border-color: var(--ciocolata);
+}
+#bun-venit h2 {
+    color: var(--crema);
+    font-size: 2rem;
+    margin-bottom: 0.2em;
+    animation: aparitie 1s ease-out;
+}
+#bun-venit hgroup p {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: var(--caramel-deschis);
+}
+#bun-venit b { color: var(--caramel-deschis); }
+#bun-venit blockquote {
+    margin: 1em 0;
+    padding-left: 1em;
+    border-left: 0.3rem solid var(--caramel);
+    font-family: "Lora", Georgia, serif;
+    font-style: italic;
+    font-size: 1.1rem;
+}
+#bun-venit strong {
+    display: inline-block;
+    padding: 0.3em 0.6em;
+    background-color: var(--caramel-deschis);
+    color: var(--ciocolata);
+    border-radius: 0.4rem;
+}
+
+@keyframes aparitie {
+    from { opacity: 0; transform: translateX(-2rem); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+/* zonele cu placeholder */
+#calendar, #utilizatori-online, #date-server { background-color: var(--caramel-deschis); }
+
+/* ===================== ZONA 2 - tabel ===================== */
+.container-tabel { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 2px;         /* spatiul s intre bordurile celulelor */
+    caption-side: bottom;        /* captiunea sub tabel */
+}
+caption {
+    padding-top: 0.6em;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+th, td {
+    padding: 0.5em 0.7em;
+    text-align: left;
+    border: 1px solid var(--culoare-border);
+}
+thead th {
+    background-color: var(--scortisoara);
+    color: var(--spuma);
+}
+/* randuri de date alternate */
+tbody tr:nth-child(odd)  { background-color: var(--crema); }
+tbody tr:nth-child(even) { background-color: var(--caramel-deschis); }
+
+/* hover cu tranzitie pe tot randul, fara thead */
+tbody tr, tfoot tr { transition: background-color 0.5s ease; }
+tbody tr:hover, tfoot tr:hover { background-color: var(--caramel); }
+
+tfoot td { font-size: 0.9rem; }
+
+/* ===================== ZONA 8 - restul continutului ===================== */
+#diverse {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spatiere-grid);
+    padding: var(--spatiere-interna);
+    background-color: var(--caramel-deschis);
+    border: 2px dashed var(--masline);
+    border-radius: var(--rotunjire);
+    box-shadow: inset 0 0 1rem var(--umbra);
+}
+#diverse > section { min-width: 0; transition: transform 0.3s, box-shadow 0.3s; }
+#diverse > section:hover {
+    transform: translateY(-0.2rem);
+    box-shadow: 0 0.5rem 1rem var(--umbra);
+}
+#diverse h2 {
+    padding-bottom: 0.3em;
+    border-bottom: 2px solid var(--culoare-border);
+}
+#galerie, #video { grid-column: 1 / -1; }
+
+dt { font-weight: 600; color: var(--aluna); }
+summary { cursor: pointer; font-weight: 600; }
+details { margin-bottom: 0.5em; }
+
+/* ===================== MEDIA (latimi in procente) ===================== */
+figure { margin: 0 0 1em 0; }
+figure img {
+    width: 100%;
+    min-width: 200px;
+    max-width: 900px;
+    height: auto;
+    border-radius: var(--rotunjire);
+}
+#galerie a img {
+    width: 40%;
+    min-width: 150px;
+    max-width: 320px;
+    height: auto;
+    border-radius: var(--rotunjire);
+}
+figcaption { font-size: 0.9rem; font-style: italic; }
+
+/* ===================== TABURI IFRAME ===================== */
+.container-iframe {
+    display: flex;               /* taburile in stanga, iframe-ul in dreapta */
+    align-items: flex-start;
+}
+.taburi-iframe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-top: 0.2rem;
+}
+.taburi-iframe a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 7rem;
+    height: 3.2rem;
+    padding: 0 0.3rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--cafea);
+    background-color: var(--crema);
+    border: 3px solid var(--cafea);
+    border-right: none;
+    border-radius: 0.6rem 0 0 0.6rem;
+    transition: background-color 0.3s;
+}
+.taburi-iframe a:hover { background-color: var(--caramel-deschis); }
+
+iframe {
+    width: 80%;
+    min-width: 220px;
+    max-width: 640px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 4px solid var(--cafea);
+    background-color: var(--spuma);
+}
+
+/* ===================== FOOTER ===================== */
+footer {
+    padding: var(--spatiere-interna);
+    background-color: var(--ciocolata);
+    color: var(--crema);
+    border-radius: var(--rotunjire) var(--rotunjire) 0 0;
+    box-shadow: 0 -0.3rem 0.8rem var(--umbra);
+}
+footer a { color: var(--caramel-deschis); }
+footer i { color: var(--caramel); }
+address { font-style: normal; margin-bottom: 1em; }
+
+/* ===================== LINK TOP ===================== */
+#link-top {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 10;
+    display: flex;               /* sageata centrata orizontal si vertical */
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.6rem;
+    text-decoration: none;
+    background-color: var(--crema);
+    border: 3px solid var(--cafea);
+    border-radius: 0 0 1.6rem 1.6rem;   /* rotunjit jos... */
+    transform: rotate(180deg);          /* ...si rotit, deci rotunjit sus */
+    box-shadow: inset 0 0 0.8rem var(--cafea);   /* umbra interna, efect degrade */
+    opacity: 0.5;
+    transition: background-color 0.5s, opacity 0.5s;
+}
+#sageata {
+    display: block;
+    font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", sans-serif;  /* font care are caracterul sageata */
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--cafea);
+    transform: rotate(180deg);          /* intoarcem sageata ca sa arate in sus */
+    transition: transform 0.5s;
+}
+#link-top:hover {
+    opacity: 1;
+    background-color: var(--caramel-deschis);
+}
+#link-top:hover #sageata {
+    transform: rotate(180deg) scale(1.4);
+}

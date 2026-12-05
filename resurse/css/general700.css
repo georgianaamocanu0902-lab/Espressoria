@@ -1,0 +1,60 @@
+/* =========================================================
+   Espressoria - ecran mic (max 700px)
+   ========================================================= */
+html { font-size: 16px; }
+
+body {
+    --spatiere-pagina: 0.5rem;
+    --spatiere-grid: 0.5rem;
+}
+
+/* fara coloane: o zona sub alta */
+main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "z1"
+        "z2"
+        "z3"
+        "z4"
+        "z5"
+        "z6"
+        "z7"
+        "z8";
+}
+#diverse { grid-template-columns: 1fr; }
+
+h1 { font-size: 1.9rem; }
+#bun-venit h2 { font-size: 1.6rem; }
+
+/* animatiile sunt oprite pe ecran mic (iconul animat e cerut separat) */
+body *:not(.fa-beat) { animation: none !important; }
+#diverse > section:hover { transform: none; }
+
+/* tabelul: fara spatiu intre celule si cu scroll doar in container */
+table {
+    border-spacing: 0;
+    min-width: 30rem;
+}
+
+/* taburile trec deasupra iframe-ului */
+.container-iframe { flex-direction: column; }
+.taburi-iframe {
+    flex-direction: row;
+    width: 100%;
+    padding-top: 0;
+}
+.taburi-iframe a {
+    flex: 1;
+    width: auto;
+    height: 3rem;
+    border-right: 3px solid var(--cafea);
+    border-bottom: none;
+    border-radius: 0.6rem 0.6rem 0 0;
+}
+iframe {
+    width: 100%;
+    min-width: 200px;
+}
+
+figure img { min-width: 150px; }
+#galerie a img { width: 60%; min-width: 120px; }
