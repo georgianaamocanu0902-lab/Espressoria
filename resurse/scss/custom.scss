@@ -1,0 +1,80 @@
+/* =========================================================
+   Espressoria - Bootstrap customizat (custom.scss -> custom.css)
+   Se compileaza automat cu compileazaScss() la pornirea serverului.
+   ========================================================= */
+
+/* ---------- culorile schemei cromatice (analoga, din Adobe Color + nuante) ---------- */
+$cafea:           #6F4E37;
+$scortisoara:     #704638;
+$aluna:           #705938;
+$visiniu:         #703C38;
+$masline:         #706038;
+$ciocolata:       #3E2A1E;
+$caramel:         #C08B4F;
+$caramel-deschis: #E8CFA9;
+$crema:           #F5E9D7;
+$spuma:           #FBF6EE;
+
+/* ---------- 1. culorile temelor (background-uri: .bg-primary, .btn-primary, .alert-*, .text-bg-* etc.) ---------- */
+$primary:   $cafea;
+$secondary: $caramel;
+$success:   $masline;
+$info:      $aluna;
+$warning:   $caramel-deschis;
+$danger:    $visiniu;
+$light:     $crema;
+$dark:      $ciocolata;
+
+/* ---------- 2. culori de font ---------- */
+$body-color:        $ciocolata;
+$body-bg:           $crema;
+$headings-color:    $cafea;
+$link-color:        $visiniu;
+$link-hover-color:  $visiniu;
+$card-title-color:  $spuma;
+
+/* ---------- 3. dimensiuni de ecran diferite pentru ecrane medii si mari ---------- */
+/* implicit: md = 768px, lg = 992px; aici le aliniem cu breakpoint-urile site-ului (700px si 1000px) */
+$grid-breakpoints: (
+    xs: 0,
+    sm: 520px,
+    md: 700px,
+    lg: 1000px,
+    xl: 1200px,
+    xxl: 1500px
+);
+$container-max-widths: (
+    sm: 500px,
+    md: 680px,
+    lg: 960px,
+    xl: 1140px,
+    xxl: 1440px
+);
+
+/* ---------- 4. raze de border ---------- */
+$border-radius:      0.6rem;
+$border-radius-sm:   0.4rem;
+$border-radius-lg:   1rem;
+$border-radius-xl:   1.4rem;
+$border-radius-pill: 3rem;
+
+/* ---------- 5. dimensiunea literelor la headinguri ---------- */
+$h1-font-size: 2.4rem;
+$h2-font-size: 1.7rem;
+$h3-font-size: 1.4rem;
+$h4-font-size: 1.2rem;
+$h5-font-size: 1.05rem;
+$h6-font-size: 0.95rem;
+
+/* ---------- 6. familia de font implicita ---------- */
+$font-family-sans-serif: "Montserrat", Arial, sans-serif;
+$font-family-base:       $font-family-sans-serif;
+$headings-font-family:   "Lora", Georgia, serif;
+
+/* ---------- 7. alte variabile ---------- */
+$enable-shadows:   true;
+$btn-font-weight:  600;
+$btn-padding-x:    1.2rem;
+$spacer:           1rem;
+
+@import "../../node_modules/bootstrap/scss/bootstrap";

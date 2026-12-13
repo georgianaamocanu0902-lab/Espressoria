@@ -1,0 +1,149 @@
+{
+    "cale_galerie": "/resurse/imagini/poze-galerie",
+    "imagini": [
+        {
+            "cale_imagine": "cafea-fundal-rosu.jpg",
+            "titlu": "Cafea cu lapte",
+            "descriere": "Ceașcă de cafea cu lapte, văzută de sus, pe fundal roșu.",
+            "alt": "Ceașcă de cafea cu lapte, văzută de sus, pe fundal roșu.",
+            "sfert_ora": "1",
+            "titlu_original": "Coffee Cup with Coffee on Red Background",
+            "autor": "Image Catalog",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://www.flickr.com/photos/132795455@N08/17625638243"
+        },
+        {
+            "cale_imagine": "pauza-de-cafea.jpg",
+            "titlu": "Pauza de cafea",
+            "descriere": "O carte bună și o cană de cafea neagră, pe o masă de lemn.",
+            "alt": "O carte bună și o cană de cafea neagră, pe o masă de lemn.",
+            "sfert_ora": "1",
+            "titlu_original": "Coffee Break Reading Travel Book Lifestyle Concept",
+            "autor": "Rawpixel Ltd",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://www.flickr.com/photos/147875007@N03/32881020421"
+        },
+        {
+            "cale_imagine": "servire-cafenea.jpg",
+            "titlu": "Espresso proaspăt",
+            "descriere": "Espresso-ul curge direct în ceașcă, la espressorul cafenelei.",
+            "alt": "Espresso-ul curge direct în ceașcă, la espressorul cafenelei.",
+            "sfert_ora": "1",
+            "titlu_original": "Coffee Shop Cafeteria Restaurant Service Concept",
+            "autor": "Rawpixel Ltd",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://www.flickr.com/photos/147875007@N03/32191471803"
+        },
+        {
+            "cale_imagine": "cappuccino-frosty.jpg",
+            "titlu": "Cappuccino cu frișcă",
+            "descriere": "Cappuccino cu frișcă și cacao, servit în pahar, pe farfurioară.",
+            "alt": "Cappuccino cu frișcă și cacao, servit în pahar, pe farfurioară.",
+            "sfert_ora": "2",
+            "titlu_original": "Cappuccino Frosty",
+            "autor": "Anete Lūsiņa",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://stocksnap.io/photo/cappuccino-frosty-9AISUGX9XZ"
+        },
+        {
+            "cale_imagine": "cappuccino-cacao.jpg",
+            "titlu": "Cappuccino de iarnă",
+            "descriere": "Cappuccino cu cacao, într-un decor cald de sărbători.",
+            "alt": "Cappuccino cu cacao, într-un decor cald de sărbători.",
+            "sfert_ora": "2",
+            "titlu_original": "Coffee Cappuccino",
+            "autor": "Alisa Anton",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://stocksnap.io/photo/coffee-cappuccino-XLW56GVB71"
+        },
+        {
+            "cale_imagine": "croissant.jpg",
+            "titlu": "Croissant cu unt",
+            "descriere": "Croissant auriu, copt dimineața, servit pe farfurie.",
+            "alt": "Croissant auriu, copt dimineața, servit pe farfurie.",
+            "sfert_ora": "2",
+            "titlu_original": "Croissant Pastry",
+            "autor": "JESHOOTS.com",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://stocksnap.io/photo/croissant-pastry-3020ACDE09"
+        },
+        {
+            "cale_imagine": "latte.jpg",
+            "titlu": "Latte cu inimă",
+            "descriere": "Latte cu o inimă desenată în spumă, lângă un croissant.",
+            "alt": "Latte cu o inimă desenată în spumă, lângă un croissant.",
+            "sfert_ora": "3",
+            "titlu_original": "Coffee Latte",
+            "autor": "Sergey Zolkin",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://stocksnap.io/photo/coffee-latte-MK3VLNK8NA"
+        },
+        {
+            "cale_imagine": "mic-dejun.jpg",
+            "titlu": "Mic dejun la cafenea",
+            "descriere": "Croissant cu ciocolată și cappuccino cu cacao, pentru un mic dejun bun.",
+            "alt": "Croissant cu ciocolată și cappuccino cu cacao, pentru un mic dejun bun.",
+            "sfert_ora": "3",
+            "titlu_original": "Free breakfast croissant coffee photo",
+            "autor": "Rawpixel (autor nespecificat)",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://www.rawpixel.com/image/5915547/image-public-domain-coffee-free"
+        },
+        {
+            "cale_imagine": "vitrina-cafenea.jpg",
+            "titlu": "Vitrina cu deserturi",
+            "descriere": "Croissante cu ciocolată, în vitrina unei cafenele.",
+            "alt": "Croissante cu ciocolată, în vitrina unei cafenele.",
+            "sfert_ora": "3",
+            "titlu_original": "NABSD Midstore & Coffee Shop",
+            "autor": "U.S. Naval Academy",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://www.rawpixel.com/image/3394771/free-photo-image-bakery-bakery-shop-chocolate"
+        },
+        {
+            "cale_imagine": "espresso-inima.jpg",
+            "titlu": "Espresso cu inimă",
+            "descriere": "Espresso cu spumă în formă de inimă, pe o farfurioară decorată.",
+            "alt": "Espresso cu spumă în formă de inimă, pe o farfurioară decorată.",
+            "sfert_ora": "4",
+            "titlu_original": "light-heart-coffee-espresso",
+            "autor": "pixellaphoto",
+            "licenta": "CC0 1.0",
+            "licenta_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sursa": "https://www.flickr.com/photos/137643065@N06/23698558204"
+        },
+        {
+            "cale_imagine": "cafele-ianuarie.jpg",
+            "titlu": "Latte art",
+            "descriere": "Latte cu o lalea desenată în spumă, într-o ceașcă albă.",
+            "alt": "Latte cu o lalea desenată în spumă, într-o ceașcă albă.",
+            "sfert_ora": "4",
+            "titlu_original": "Jan 26: Coffees",
+            "autor": "debtony",
+            "licenta": "CC BY 2.0",
+            "licenta_url": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://www.flickr.com/photos/72966361@N00/8415657955"
+        },
+        {
+            "cale_imagine": "aburi-de-cafea.jpg",
+            "titlu": "Cafea fierbinte",
+            "descriere": "O cană de cafea neagră, din care se ridică aburi.",
+            "alt": "O cană de cafea neagră, din care se ridică aburi.",
+            "sfert_ora": "4",
+            "titlu_original": "coffee steam 2",
+            "autor": "waferboard",
+            "licenta": "CC BY 2.0",
+            "licenta_url": "https://creativecommons.org/licenses/by/2.0/",
+            "sursa": "https://www.flickr.com/photos/60944931@N00/7417277946"
+        }
+    ]
+}

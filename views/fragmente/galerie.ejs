@@ -1,0 +1,22 @@
+<section id="galerie-statica">
+    <h2>Galeria Espressoriei</h2>
+    <p>Imaginile se schimbă în funcție de ora la care intri pe site (în fiecare sfert de oră apar altele).</p>
+    <% if (locals.imaginiGalerie && imaginiGalerie.length > 0) { %>
+    <div class="galerie-statica">
+        <% for (const img of imaginiGalerie) { %>
+        <figure>
+            <picture>
+                <source srcset="<%= img.cale_mic %>" media="(max-width: 700px)">
+                <source srcset="<%= img.cale_mediu %>" media="(max-width: 1000px)">
+                <img src="<%= img.cale_mare %>" alt="<%= img.alt %>" title="<%= img.descriere %>">
+            </picture>
+            <figcaption><%= img.titlu %> – <%= img.descriere %>
+                <small>Foto: „<%= img.titlu_original %>” de <%= img.autor %>, <a href="<%= img.licenta_url %>" target="_blank"><%= img.licenta %></a>, <a href="<%= img.sursa %>" target="_blank">sursa</a></small>
+            </figcaption>
+        </figure>
+        <% } %>
+    </div>
+    <% } else { %>
+    <p>Nu sunt imagini de afișat în acest sfert de oră.</p>
+    <% } %>
+</section>

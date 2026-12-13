@@ -1,6 +1,6 @@
+@charset "UTF-8";
 /* =========================================================
-   Espressoria - MENIUL
-   Fisier generat din resurse/scss/nav.scss (nu se editeaza direct)
+   Espressoria - MENIUL (scris in Sass, compilat in ../css/nav.css)
    ========================================================= */
 /* ---------- variabile Sass (valori care se repeta) ---------- */
 /* ---------- variabile CSS care depind de tema cromatica ---------- */
@@ -17,7 +17,7 @@ body {
 }
 
 /* ---------- placeholder-e pentru @extend ---------- */
-nav .meniu > li > a, nav .meniu > li > .optiune {
+nav .meniu > li > .optiune, nav .meniu > li > a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -29,7 +29,7 @@ nav .meniu > li > a, nav .meniu > li > .optiune {
   border-radius: 0.5rem;
   transition: box-shadow 0.4s, color 0.4s, background-color 0.4s;
 }
-nav .meniu > li > a:hover, nav .meniu > li > .optiune:hover {
+nav .meniu > li > .optiune:hover, nav .meniu > li > a:hover {
   box-shadow: inset 0 0 1rem var(--meniu-umbra);
   color: var(--meniu-text-hover);
   background-color: var(--meniu-fundal-hover);

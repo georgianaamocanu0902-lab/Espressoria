@@ -18,7 +18,10 @@
   "author": "Mocanu Aurelia Georgiana",
   "license": "ISC",
   "dependencies": {
+    "bootstrap": "^5.3.3",
     "ejs": "^3.1.10",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "sass": "^1.83.0",
+    "sharp": "^0.33.5"
   }
 }

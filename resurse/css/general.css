@@ -2,6 +2,45 @@
    Espressoria - stiluri generale (ecran mare)
    ========================================================= */
 
+
+/* =========================================================
+   CORECTARE BOOTSTRAP: bootstrap (reboot) schimba aspectul implicit al unor taguri.
+   Reguli puse la inceput, ca stilurile site-ului sa le suprascrie unde exista.
+   ========================================================= */
+/* bootstrap pune border-box peste tot; site-ul a fost facut cu content-box */
+*, *::before, *::after { box-sizing: content-box; }
+/* ...dar componentele bootstrap au nevoie de border-box */
+.row, .row > *, .container, .container-fluid, .btn, .card, .card-body, .alert, .badge { box-sizing: border-box; }
+
+/* margini implicite ale browserului, anulate de bootstrap */
+p, ul, ol, dl { margin: 1em 0; }
+dd { margin-left: 40px; margin-bottom: 0; }
+blockquote { margin: 1em 40px; }
+h1, h2, h3, h4, h5, h6 { font-weight: bold; }
+h2 { margin-bottom: 0.83em; }
+h3 { margin: 1em 0; }
+small { font-size: smaller; }
+img { vertical-align: baseline; }
+caption { padding-bottom: 0; color: inherit; text-align: center; }
+.card .card-text, .card .badge { margin-top: 0; }
+.card-title { color: inherit; }
+.card p { margin: 0 0 1rem 0; }
+
+/* ::selection - textul selectat (2 proprietati, cu variabilele schemei cromatice) */
+::selection {
+    background-color: var(--cafea);
+    color: var(--spuma);
+}
+
+/* text pe coloane (column-count), cu linie despartitoare */
+.pe-coloane {
+    column-count: 3;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--culoare-border);
+    text-align: justify;
+}
+.pe-coloane p:first-child { margin-top: 0; }
+
 /* textul: doar html primeste px, restul in rem/em */
 html {
     font-size: 18px;
@@ -37,6 +76,10 @@ body {
     --culoare-highlight: var(--caramel-deschis);
     --culoare-link: var(--visiniu);
     --culoare-link-vizitat: var(--masline);
+    --duotone-c1: var(--ciocolata);
+    --duotone-c2: var(--caramel-deschis);
+    --duotone-c3: var(--visiniu);
+    --duotone-c4: var(--caramel);
     --culoare-pata-link: var(--caramel-deschis);
     --culoare-link-activ: var(--cafea);
     --culoare-simbol-extern: var(--cafea);
@@ -217,7 +260,7 @@ tfoot td { font-size: 0.9rem; }
     padding-bottom: 0.3em;
     border-bottom: 2px solid var(--culoare-border);
 }
-#galerie, #video { grid-column: 1 / -1; }
+#galerie, #video, #galerie-statica { grid-column: 1 / -1; }  /* galeria se intinde pe toata latimea */
 
 dt { font-weight: 600; color: var(--aluna); }
 summary { cursor: pointer; font-weight: 600; }
@@ -404,4 +447,164 @@ video::cue {
 }
 video::cue(b) {
     font-weight: bold;
+}
+
+/* ===================== GALERIE STATICA (galerie-statica) ===================== */
+/* ecran mare: grid 3 coloane x 4 randuri (4x3 din cerinta), cu 2 locuri libere (.) in mijloc */
+.galerie-statica {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        "i1 i2  i3"
+        "i4 .   i5"
+        "i6 .   i7"
+        "i8 i9  i10";
+    gap: var(--spatiere-grid);
+    counter-reset: nr-poza;
+}
+.galerie-statica figure:nth-child(1)  { grid-area: i1; }
+.galerie-statica figure:nth-child(2)  { grid-area: i2; }
+.galerie-statica figure:nth-child(3)  { grid-area: i3; }
+.galerie-statica figure:nth-child(4)  { grid-area: i4; }
+.galerie-statica figure:nth-child(5)  { grid-area: i5; }
+.galerie-statica figure:nth-child(6)  { grid-area: i6; }
+.galerie-statica figure:nth-child(7)  { grid-area: i7; }
+.galerie-statica figure:nth-child(8)  { grid-area: i8; }
+.galerie-statica figure:nth-child(9)  { grid-area: i9; }
+.galerie-statica figure:nth-child(10) { grid-area: i10; }
+
+.galerie-statica figure {
+    margin: 0;
+    counter-increment: nr-poza;
+}
+.galerie-statica img {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 0 solid var(--culoare-border);
+    transition: transform 1.2s, border-width 1.2s;
+}
+/* tranzitie: scalare cu 25%, rotire cu 10 grade in stanga, border de 4px; durata 1.2s */
+.galerie-statica img:hover {
+    transform: scale(1.25) rotate(-10deg);
+    border-width: 4px;
+    position: relative;
+    z-index: 2;
+}
+/* index cu cifre romane mari, la inceputul descrierii */
+.galerie-statica figcaption::before {
+    content: counter(nr-poza, upper-roman) ". ";
+    font-weight: 700;
+}
+.galerie-statica figcaption small {
+    display: block;
+    font-size: 0.7rem;
+}
+
+/* sectiunea galeriei nu se ridica la hover (ar intra in conflict cu tranzitia imaginilor) */
+#diverse > #galerie-statica {
+    grid-column: 1 / -1;
+}
+#diverse > #galerie-statica:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===================== EFECT DUOTONE (efect-css-duotone) ===================== */
+/* un div cu imaginea ca background; pseudoelementele ::before si ::after coloreaza umbrele (c1) si luminile (c2) */
+.duotone {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--rotunjire);
+    overflow: hidden;
+    background-image: url("/resurse/imagini/cafenea-mare.jpg");
+    background-size: cover;
+    background-position: center;
+    /* imaginea devine alb-negru (luminozitate), ca sa poata fi colorata cu doua culori */
+    background-color: gray;
+    background-blend-mode: luminosity;
+}
+.duotone::before,
+.duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: background-color 1s;
+}
+/* zonele inchise devin c1 */
+.duotone::before {
+    background-color: var(--duotone-c1);
+    mix-blend-mode: lighten;
+}
+/* zonele deschise devin c2 */
+.duotone::after {
+    background-color: var(--duotone-c2);
+    mix-blend-mode: darken;
+}
+/* la hover trece treptat in duotone cu c3 si c4 */
+.duotone:hover::before { background-color: var(--duotone-c3); }
+.duotone:hover::after  { background-color: var(--duotone-c4); }
+
+/* ===================== REFLEXIE TEXT (efect-css-reflexie-text) ===================== */
+/* variabila animabila: deplasarea gradientului (necesita @property) */
+@property --unda {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+.reflexie {
+    position: relative;
+    margin-bottom: 1.6em;
+}
+/* reflexia = acelasi text (din atributul data-text), rasturnat, comprimat, dedesubt, cu mask de unde eliptice */
+.reflexie::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    /* ordinea transformarilor conteaza: intai oglindire + comprimare (scaleY negativ), apoi mutare */
+    transform: translateY(-25%) scaleY(-0.5);
+    opacity: 0.55;
+    pointer-events: none;
+    -webkit-mask-image: repeating-radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.95) calc(0px + var(--unda)), rgba(0, 0, 0, 0.1) calc(6px + var(--unda)), rgba(0, 0, 0, 0.95) calc(12px + var(--unda)));
+    mask-image: repeating-radial-gradient(ellipse at 50% 0%, rgba(0, 0, 0, 0.95) calc(0px + var(--unda)), rgba(0, 0, 0, 0.1) calc(6px + var(--unda)), rgba(0, 0, 0, 0.95) calc(12px + var(--unda)));
+}
+/* la hover pe text sau pe reflexie, undele se misca continuu */
+.reflexie:hover::after {
+    animation: unde 1.2s linear infinite;
+}
+@keyframes unde {
+    to { --unda: 12px; }
+}
+
+/* ===================== STILIZARE HR (efect-css-stilizare-hr) ===================== */
+/* linie cu colturile rotunjite, cu spatiu liber la mijloc (gradient cu transparent) si o stelutza in ::after */
+hr {
+    position: relative;
+    width: 70%;
+    height: 0.35rem;
+    margin: 2.5rem auto;
+    border: none;
+    border-radius: 0.4rem;
+    opacity: 1;
+    background-image: linear-gradient(to right,
+        var(--ciocolata) 0%, var(--ciocolata) 40%,
+        transparent 40%, transparent 60%,
+        var(--ciocolata) 60%, var(--ciocolata) 100%);
+}
+hr::after {
+    content: "\273B";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Noto Sans Symbols 2", sans-serif;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--caramel);
 }

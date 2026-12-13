@@ -21,3 +21,13 @@ main {
 }
 
 iframe { width: 75%; }
+
+/* galerie statica: 2 coloane */
+.galerie-statica {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: none;
+}
+.galerie-statica figure:nth-child(n) { grid-area: auto; }
+
+/* text pe coloane: pe ecran mediu o singura coloana */
+.pe-coloane { column-count: 1; }

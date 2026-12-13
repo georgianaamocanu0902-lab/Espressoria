@@ -59,3 +59,8 @@ iframe {
 
 figure img { min-width: 150px; }
 #galerie a img { width: 60%; min-width: 120px; }
+
+/* galerie statica: o singura coloana */
+.galerie-statica {
+    grid-template-columns: minmax(0, 1fr);
+}

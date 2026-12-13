@@ -1,6 +1,8 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const sass = require("sass");
+const sharp = require("sharp");
 
 const app = express();
 const port = 8080;
@@ -29,7 +31,11 @@ app.set("views", path.join(__dirname, "views"));
 
 // --- Erori ---
 const obGlobal = {
-    obErori: null
+    obErori: null,
+    folderScss: path.join(__dirname, "resurse", "scss"),
+    folderCss: path.join(__dirname, "resurse", "css"),
+    folderBackup: path.join(__dirname, "backup"),
+    obGalerie: null
 };
 
 function initErori() {
@@ -64,6 +70,134 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
     });
 }
 
+// --- Galeria statica ---
+function initGalerie() {
+    const caleJson = path.join(__dirname, "resurse", "json", "galerie.json");
+    obGlobal.obGalerie = JSON.parse(fs.readFileSync(caleJson).toString("utf-8"));
+}
+initGalerie();
+
+// creeaza (daca nu exista deja) variantele mai mici ale unei imagini, pentru ecran mediu si mic
+async function genereazaVariante(numeImagine) {
+    const folderGalerie = path.join(__dirname, obGlobal.obGalerie.cale_galerie);
+    const variante = { mediu: 300, mic: 200 }; // latimile in px
+    for (let nume in variante) {
+        const folderVarianta = path.join(folderGalerie, nume);
+        const caleVarianta = path.join(folderVarianta, numeImagine);
+        if (!fs.existsSync(caleVarianta)) {
+            fs.mkdirSync(folderVarianta, { recursive: true });
+            await sharp(path.join(folderGalerie, numeImagine)).resize({ width: variante[nume] }).toFile(caleVarianta);
+        }
+    }
+}
+
+// alege imaginile in functie de ora curenta (sfertul de ora), maxim 10
+async function pregatesteGalerie() {
+    // PENTRU TEST: pune aici o data si o ora fixe, de exemplu: new Date(2026, 11, 13, 8, 20)
+    const acum = new Date();
+    const sfert = Math.floor(acum.getMinutes() / 15) + 1; // 1, 2, 3 sau 4
+
+    const potrivite = obGlobal.obGalerie.imagini.filter(function (img) {
+        return img.sfert_ora == sfert;
+    }).slice(0, 10);
+
+    const rezultat = [];
+    for (let img of potrivite) {
+        await genereazaVariante(img.cale_imagine);
+        const cale = obGlobal.obGalerie.cale_galerie;
+        rezultat.push({
+            cale_mare: path.posix.join(cale, img.cale_imagine),
+            cale_mediu: path.posix.join(cale, "mediu", img.cale_imagine),
+            cale_mic: path.posix.join(cale, "mic", img.cale_imagine),
+            titlu: img.titlu,
+            descriere: img.descriere,
+            alt: img.alt || img.cale_imagine,
+            titlu_original: img.titlu_original,
+            autor: img.autor,
+            licenta: img.licenta,
+            licenta_url: img.licenta_url,
+            sursa: img.sursa
+        });
+    }
+    return rezultat;
+}
+
+// --- Compilare automata scss ---
+// caleScss, caleCss: cai absolute sau relative (la folderScss, respectiv folderCss)
+// daca lipseste caleCss, rezultatul se salveaza in folderCss, cu numele fisierului scss si extensia .css
+function compileazaScss(caleScss, caleCss) {
+    if (!path.isAbsolute(caleScss)) {
+        caleScss = path.join(obGlobal.folderScss, caleScss);
+    }
+    if (!caleCss) {
+        caleCss = path.basename(caleScss, path.extname(caleScss)) + ".css";
+    }
+    if (!path.isAbsolute(caleCss)) {
+        caleCss = path.join(obGlobal.folderCss, caleCss);
+    }
+
+    // backup: copiem css-ul vechi (daca exista) in backup/resurse/css
+    if (fs.existsSync(caleCss)) {
+        try {
+            const folderBackupCss = path.join(obGlobal.folderBackup, "resurse", "css");
+            fs.mkdirSync(folderBackupCss, { recursive: true });
+            fs.copyFileSync(caleCss, path.join(folderBackupCss, path.basename(caleCss)));
+        } catch (err) {
+            console.log("Eroare la copierea in backup a fisierului " + caleCss + ":", err.message);
+        }
+    }
+
+    try {
+        const rezultat = sass.compile(caleScss, {
+            style: "expanded",
+            quietDeps: true,
+            // bootstrap 5 foloseste inca @import, iar sass afiseaza avertismente pentru el
+            silenceDeprecations: ["import", "global-builtin", "color-functions", "mixed-decls", "slash-div"]
+        });
+        fs.writeFileSync(caleCss, rezultat.css);
+        console.log("Compilat: " + path.basename(caleScss) + " -> " + path.basename(caleCss));
+    } catch (err) {
+        console.log("Eroare la compilarea fisierului " + caleScss + ":", err.message);
+    }
+}
+
+// fisierele care incep cu "_" sunt parti (partials) si nu se compileaza singure
+function esteScssDeCompilat(numeFisier) {
+    return numeFisier && numeFisier.endsWith(".scss") && !numeFisier.startsWith("_");
+}
+
+// compilare initiala, la pornirea serverului
+for (let numeFisier of fs.readdirSync(obGlobal.folderScss)) {
+    if (esteScssDeCompilat(numeFisier)) {
+        compileazaScss(numeFisier);
+    }
+}
+
+// compilare pe parcurs: la modificarea / crearea unui fisier scss
+const timere = {};
+fs.watch(obGlobal.folderScss, function (eveniment, numeFisier) {
+    if (!numeFisier || !numeFisier.endsWith(".scss")) {
+        return;
+    }
+    // fs.watch poate semnala aceeasi modificare de mai multe ori, deci asteptam putin
+    clearTimeout(timere[numeFisier]);
+    timere[numeFisier] = setTimeout(function () {
+        if (!fs.existsSync(path.join(obGlobal.folderScss, numeFisier))) {
+            return; // fisierul a fost sters
+        }
+        if (esteScssDeCompilat(numeFisier)) {
+            compileazaScss(numeFisier);
+        } else {
+            // s-a modificat o parte (_fisier.scss): recompilam toate fisierele
+            for (let nume of fs.readdirSync(obGlobal.folderScss)) {
+                if (esteScssDeCompilat(nume)) {
+                    compileazaScss(nume);
+                }
+            }
+        }
+    }, 200);
+});
+
 // --- Fisiere statice ---
 // cerere catre un folder din /resurse (fara fisier) => 403
 app.use("/resurse", function (req, res, next) {
@@ -80,8 +214,9 @@ app.get("/favicon.ico", function (req, res) {
 });
 
 // --- Pagina principala ---
-app.get(["/", "/index", "/home"], function (req, res) {
-    res.render("pagini/index", { ip: req.ip });
+app.get(["/", "/index", "/home"], async function (req, res) {
+    const imaginiGalerie = await pregatesteGalerie();
+    res.render("pagini/index", { ip: req.ip, imaginiGalerie: imaginiGalerie });
 });
 
 // --- Orice cerere pentru un fisier .ejs => 400 Bad Request ---
@@ -90,14 +225,15 @@ app.get(/\.ejs$/, function (req, res) {
 });
 
 // --- Cerere generala /pagina => pagini/pagina.ejs (trebuie sa fie ULTIMUL app.get) ---
-app.get("/*", function (req, res) {
+app.get("/*", async function (req, res) {
     const nume = req.path.replace(/\/+$/, "");
     // eroare.ejs e doar template pentru erori, iar ".." ar iesi din folderul paginilor
     if (nume == "/eroare" || nume.includes("..")) {
         afisareEroare(res, 404);
         return;
     }
-    res.render("pagini" + nume, { ip: req.ip }, function (eroare, rezultatRandare) {
+    const imaginiGalerie = nume == "/galerie" ? await pregatesteGalerie() : [];
+    res.render("pagini" + nume, { ip: req.ip, imaginiGalerie: imaginiGalerie }, function (eroare, rezultatRandare) {
         if (eroare) {
             if (eroare.message.startsWith("Failed to lookup view")) {
                 afisareEroare(res, 404);
