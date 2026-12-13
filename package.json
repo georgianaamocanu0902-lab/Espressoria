@@ -1,0 +1,24 @@
+{
+  "name": "espressoria",
+  "version": "1.0.0",
+  "description": "Espressoria – site pentru o cafenea de cartier (proiect Tehnici Web)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": [
+    "cafenea",
+    "cafea",
+    "espresso",
+    "Espressoria",
+    "node",
+    "express",
+    "ejs"
+  ],
+  "author": "Mocanu Aurelia Georgiana",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

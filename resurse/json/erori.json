@@ -1,0 +1,31 @@
+{
+    "cale_baza": "/resurse/imagini/erori",
+    "eroare_default": {
+        "titlu": "Ceva nu a mers bine",
+        "text": "A apărut o problemă pe server. Te rugăm să încerci din nou puțin mai târziu.",
+        "imagine": "eroare-generica.png"
+    },
+    "info_erori": [
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "400 – Cerere greșită",
+            "text": "Cererea trimisă nu poate fi acceptată. Fișierele cu extensia .ejs nu pot fi cerute direct.",
+            "imagine": "400.png"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "403 – Acces interzis",
+            "text": "Nu ai voie să vezi conținutul acestui folder.",
+            "imagine": "403.png"
+        },
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "404 – Pagina nu există",
+            "text": "Pagina pe care o cauți nu a fost găsită. Poate a fost mutată sau adresa nu este scrisă corect.",
+            "imagine": "404.png"
+        }
+    ]
+}

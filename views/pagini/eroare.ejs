@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head") %>
+        <title><%= locals.titlu %> – Espressoria</title>
+    </head>
+    <body>
+
+    <%- include("../fragmente/header") %>
+
+    <main class="pagina-simpla pagina-eroare">
+        <section>
+            <h2><%= locals.titlu %></h2>
+            <p><%= locals.text %></p>
+            <img src="<%= locals.imagine %>" alt="<%= locals.titlu %>">
+            <p><a href="/">Înapoi la pagina principală</a></p>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+
+    </body>
+</html>

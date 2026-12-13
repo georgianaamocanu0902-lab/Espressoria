@@ -36,6 +36,13 @@ body {
     --culoare-border: var(--caramel);
     --culoare-highlight: var(--caramel-deschis);
     --culoare-link: var(--visiniu);
+    --culoare-link-vizitat: var(--masline);
+    --culoare-pata-link: var(--caramel-deschis);
+    --culoare-link-activ: var(--cafea);
+    --culoare-simbol-extern: var(--cafea);
+    --culoare-simbol-extern-hover: var(--caramel);
+    --culoare-fundal-vtt: var(--ciocolata);
+    --culoare-text-vtt: white;
 
     /* ---- spatieri ---- */
     --spatiere-pagina: 5rem;    /* stanga si dreapta paginii */
@@ -262,6 +269,7 @@ figcaption { font-size: 0.9rem; font-style: italic; }
     border-right: none;
     border-radius: 0.6rem 0 0 0.6rem;
     transition: background-color 0.3s;
+    background-image: none;
 }
 .taburi-iframe a:hover { background-color: var(--caramel-deschis); }
 
@@ -326,4 +334,74 @@ address { font-style: normal; margin-bottom: 1em; }
 }
 #link-top:hover #sageata {
     transform: rotate(180deg) scale(1.4);
+}
+
+/* ===================== PAGINI SIMPLE (despre, erori) ===================== */
+main.pagina-simpla {
+    display: block;
+}
+main.pagina-simpla > section {
+    margin-bottom: var(--spatiere-grid);
+}
+main.pagina-simpla img {
+    max-width: 100%;
+    height: auto;
+}
+main.pagina-eroare {
+    text-align: center;
+}
+
+/* ===================== STILIZARE LINKURI (stilizare-linkuri) ===================== */
+/* linkuri vizitate: alta culoare, din variabila */
+main a:visited, footer address a:visited {
+    color: var(--culoare-link-vizitat);
+}
+
+/* linkuri externe (href incepe cu "http"): simbol generat cu ::before, cu 50% mai mare decat linkul */
+a[href^="http"]::before {
+    content: "\2BB3";
+    font-family: "Noto Sans Symbols 2", sans-serif;
+    font-size: 1.5em;
+    margin-right: 0.15em;
+    color: var(--culoare-simbol-extern);
+    transition: color 0.3s;
+}
+a[href^="http"]:hover::before {
+    color: var(--culoare-simbol-extern-hover);
+}
+
+/* linkuri din continut (main): pata de culoare care creste din centru la hover */
+main a {
+    border: 0.1em solid transparent;
+    background-image: radial-gradient(var(--culoare-pata-link) 0%, var(--culoare-pata-link) 40%, transparent 80%, transparent 100%);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 0;
+    transition: background-size 0.5s;
+}
+main a:hover {
+    background-size: 100%;
+}
+/* la click: border in jurul linkului */
+main a:active {
+    border-color: var(--culoare-link-activ);
+}
+
+/* ===================== VIDEO (video-vtt) ===================== */
+video {
+    display: block;
+    width: 80%;
+    min-width: 220px;
+    max-width: 800px;
+    margin: 1rem auto;
+}
+/* subtitrari: fundal inchis din schema cromatica, text alb, aliniat la stanga */
+video::cue {
+    background-color: var(--culoare-fundal-vtt);
+    color: var(--culoare-text-vtt);
+    font-weight: normal;
+    text-align: left;
+}
+video::cue(b) {
+    font-weight: bold;
 }
