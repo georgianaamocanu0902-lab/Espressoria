@@ -77,4 +77,24 @@ $btn-font-weight:  600;
 $btn-padding-x:    1.2rem;
 $spacer:           1rem;
 
+/* ---------- 8. Etapa 6: butoane, inputuri, range ---------- */
+$btn-border-width:     2px;              // grosimea borderului la butoane
+$btn-border-radius:    0.8rem;           // raza borderului la butoane
+$btn-border-radius-sm: 0.6rem;
+$input-border-radius:  0.5rem;
+$input-border-width:   2px;
+$input-border-color:   $caramel;
+$input-focus-border-color: $cafea;
+$input-focus-box-shadow: 0 0 0 0.25rem rgba($caramel, 0.4);
+$form-label-font-weight: 600;
+
+/* inputul de tip range: bulina cu 50% mai mare decat font-size-ul html-ului (18px => 27px = 1.5rem) */
+$form-range-thumb-width:        1.5rem;
+$form-range-thumb-height:       1.5rem;
+$form-range-thumb-bg:           $visiniu;          // culoarea bulinei
+$form-range-thumb-active-bg:    $caramel;
+$form-range-track-height:       0.6rem;
+$form-range-track-bg:           $caramel-deschis;  // culoarea sliderului
+$form-range-thumb-focus-box-shadow: 0 0 0 1px $crema, 0 0 0 0.25rem rgba($caramel, 0.5);
+
 @import "../../node_modules/bootstrap/scss/bootstrap";

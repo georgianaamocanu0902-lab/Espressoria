@@ -10,7 +10,8 @@
 /* bootstrap pune border-box peste tot; site-ul a fost facut cu content-box */
 *, *::before, *::after { box-sizing: content-box; }
 /* ...dar componentele bootstrap au nevoie de border-box */
-.row, .row > *, .container, .container-fluid, .btn, .card, .card-body, .alert, .badge { box-sizing: border-box; }
+.row, .row > *, .container, .container-fluid, .btn, .card, .card-body, .alert, .badge,
+.form-control, .form-select, .form-range, .form-check-input, .form-floating { box-sizing: border-box; }
 
 /* margini implicite ale browserului, anulate de bootstrap */
 p, ul, ol, dl { margin: 1em 0; }
@@ -608,3 +609,96 @@ hr::after {
     line-height: 1;
     color: var(--caramel);
 }
+
+/* ===================== TEMA INTUNECATA (light/dark cu variabile CSS) ===================== */
+/* tema.js pune atributul data-tema="dark" pe <html>; aici redefinim doar variabilele de rol */
+html[data-tema="dark"] body {
+    --culoare-fundal: #1d140e;
+    --culoare-fundal-zona: #2b1e16;
+    --culoare-text: var(--crema);
+    --culoare-titlu: var(--caramel);
+    --culoare-link: var(--caramel);
+    --culoare-link-vizitat: var(--caramel-deschis);
+    --culoare-border: var(--cafea);
+    --culoare-pata-link: var(--cafea);
+    --umbra: rgba(0, 0, 0, 0.55);
+    --submeniu-fundal: #2b1e16;
+    --submeniu-text: var(--crema);
+    --submeniu-fundal-hover: #3a2a1e;
+}
+html[data-tema="dark"] #diverse,
+html[data-tema="dark"] #calendar,
+html[data-tema="dark"] #utilizatori-online,
+html[data-tema="dark"] #date-server { background-color: #3a2a1e; }
+html[data-tema="dark"] tbody tr:nth-child(odd)  { background-color: #33241a; }
+html[data-tema="dark"] tbody tr:nth-child(even) { background-color: #3d2c20; }
+html[data-tema="dark"] tbody tr:hover { background-color: var(--cafea); }
+html[data-tema="dark"] #bun-venit strong { background-color: var(--cafea); color: var(--crema); }
+html[data-tema="dark"] iframe { background-color: #2b1e16; }
+
+/* comutatorul de tema din header */
+#comutator-tema {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding-left: 0;
+    color: var(--crema);
+}
+#comutator-tema .form-check-input { float: none; margin: 0; cursor: pointer; }
+#comutator-tema label { cursor: pointer; font-size: 1.2rem; line-height: 1; }
+
+/* ===================== PAGINA DE PRODUSE ===================== */
+.pagina-produse #filtre {
+    margin-bottom: 1.5rem;
+    padding: var(--spatiere-interna);
+    background-color: var(--culoare-fundal-zona);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--rotunjire);
+}
+#filtre .form-label, #filtre .titlu-filtru { font-weight: 600; margin-bottom: 0.3rem; }
+#filtre .rand-range { display: flex; align-items: center; gap: 0.5rem; }
+#filtre .rand-range input { flex: 1; min-width: 0; }
+#filtre textarea { height: 6.5rem; }
+/* floating label invalid (setat prin javascript) */
+#filtre .form-floating > .form-control.is-invalid ~ label { color: var(--bs-form-invalid-color); }
+.lista-produse {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: var(--spatiere-grid);
+}
+.produs {
+    padding: var(--spatiere-interna);
+    background-color: var(--culoare-fundal-zona);
+    border: 1px solid var(--culoare-border);
+    border-radius: var(--rotunjire);
+    box-shadow: 0 0.2rem 0.5rem var(--umbra);
+}
+.produs h3, .produs-unic h2 { margin-top: 0; margin-bottom: 0.2em; color: var(--culoare-titlu); }
+.produs .categorie { margin: 0 0 0.6em; font-size: 0.85rem; font-style: italic; }
+.produs .descriere-imagine { display: flex; align-items: flex-start; gap: 1rem; }
+.produs .descriere-imagine p { flex: 1; margin: 0; font-size: 0.9rem; }
+.produs .descriere-imagine img { width: 7rem; height: 7rem; object-fit: cover; border-radius: var(--rotunjire); }
+.produs ul { margin: 0.8em 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
+.produs.cafea_boabe { border-left: 6px solid var(--cafea); }
+.produs.cafea_macinata { border-left: 6px solid var(--visiniu); }
+.produs.cani_accesorii { border-left: 6px solid var(--aluna); }
+.produs.ceaiuri { border-left: 6px solid var(--masline); }
+#fara-rezultate { margin: 1rem 0; font-style: italic; }
+/* rezultatul calculului: div cu pozitie fixa, creat din javascript */
+.rezultat-calcul {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 2000;
+    padding: 1rem 1.5rem;
+    background-color: var(--ciocolata);
+    color: var(--crema);
+    border: 2px solid var(--caramel);
+    border-radius: var(--rotunjire);
+    box-shadow: 0 0.5rem 1rem var(--umbra);
+}
+.produs-unic .detalii { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+.produs-unic img { width: 100%; max-width: 20rem; border-radius: var(--rotunjire); }
+.produs-unic dl { margin: 0; flex: 1; min-width: 14rem; }
+.produs-unic dt { margin-top: 0.6em; }

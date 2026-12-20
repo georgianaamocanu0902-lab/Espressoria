@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head") %>
+        <meta name="keywords" content="<%= prod.nume %>, <%= eticheta(prod.categorie_mare) %>, Espressoria">
+        <meta name="description" content="<%= prod.descriere %>">
+        <title><%= prod.nume %> – Espressoria</title>
+    </head>
+    <body>
+
+    <%- include("../fragmente/header") %>
+
+    <main class="pagina-simpla">
+        <section class="produs-unic">
+            <h2><%= prod.nume %></h2>
+            <p><a href="/produse?tip=<%= prod.categorie_mare %>">&larr; <%= eticheta(prod.categorie_mare) %></a> · <a href="/produse">toate produsele</a></p>
+            <div class="detalii">
+                <img src="<%= prod.imagine %>" alt="<%= prod.nume %>" title="<%= prod.nume %>">
+                <dl>
+                    <dt>Descriere</dt><dd><%= prod.descriere %></dd>
+                    <dt>Categorie</dt><dd><%= eticheta(prod.categorie_mare) %></dd>
+                    <dt>Gamă</dt><dd><%= eticheta(prod.gama) %></dd>
+                    <dt>Preț</dt><dd><%= Number(prod.pret).toFixed(2) %> RON</dd>
+                    <dt>Cantitate</dt><dd><%= prod.cantitate %> g/ml</dd>
+                    <dt>Origine</dt><dd><%= prod.origine %></dd>
+                    <dt>Etichete</dt><dd><%= (prod.etichete || "").split(",").join(", ") %></dd>
+                    <dt>Adăugat în ofertă</dt><dd><time datetime="<%= dataIso(prod.data_adaugare) %>"><%= formatData(prod.data_adaugare) %></time></dd>
+                    <dt>Ambalaj de cadou</dt><dd><%= prod.ambalaj_cadou ? "da" : "nu" %></dd>
+                    <dt>Cod produs</dt><dd><%= prod.id %></dd>
+                </dl>
+            </div>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+
+    </body>
+</html>

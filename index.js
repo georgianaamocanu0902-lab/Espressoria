@@ -3,6 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
+const { Pool } = require("pg");
 
 const app = express();
 const port = 8080;
@@ -35,8 +36,50 @@ const obGlobal = {
     folderScss: path.join(__dirname, "resurse", "scss"),
     folderCss: path.join(__dirname, "resurse", "css"),
     folderBackup: path.join(__dirname, "backup"),
-    obGalerie: null
+    obGalerie: null,
+    categorii: []   // valorile enumeratiei categ_produse din baza de date (pentru meniu)
 };
+
+// --- Baza de date PostgreSQL (se creeaza cu bd/baza_de_date.sql) ---
+const client = new Pool({
+    user: "espressoria_user",
+    password: "espressoria",
+    database: "espressoria",
+    host: "localhost",
+    port: 5432
+});
+
+// citeste din baza de date valorile enumeratiei (categoria mare) si cele ale gamei
+async function citesteEnumuri() {
+    const categ = await client.query("SELECT unnest(enum_range(NULL::categ_produse)) AS valoare");
+    obGlobal.categorii = categ.rows.map(function (r) { return r.valoare; });
+    const gama = await client.query("SELECT unnest(enum_range(NULL::gama_produse)) AS valoare");
+    obGlobal.game = gama.rows.map(function (r) { return r.valoare; });
+}
+citesteEnumuri().catch(function (err) {
+    console.log("Nu m-am putut conecta la baza de date (a fost creata cu bd/baza_de_date.sql?):", err.message);
+});
+
+// functii folosite in sabloanele EJS
+const zileSapt = ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"];
+const luni = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
+app.locals.formatData = function (d) {   // ex.: Sâmbătă, 15-Septembrie-2018
+    d = new Date(d);
+    return zileSapt[d.getDay()] + ", " + d.getDate() + "-" + luni[d.getMonth()] + "-" + d.getFullYear();
+};
+app.locals.dataIso = function (d) {
+    d = new Date(d);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+};
+app.locals.eticheta = function (valoare) {   // cafea_boabe -> Cafea boabe
+    const t = String(valoare).replace(/_/g, " ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+};
+// categoriile din meniu sunt disponibile in toate paginile (header-ul e comun)
+app.use(function (req, res, next) {
+    res.locals.categorii = obGlobal.categorii;
+    next();
+});
 
 function initErori() {
     const caleJson = path.join(__dirname, "resurse", "json", "erori.json");
@@ -217,6 +260,52 @@ app.get("/favicon.ico", function (req, res) {
 app.get(["/", "/index", "/home"], async function (req, res) {
     const imaginiGalerie = await pregatesteGalerie();
     res.render("pagini/index", { ip: req.ip, imaginiGalerie: imaginiGalerie });
+});
+
+// --- Pagina de produse: /produse (toate) sau /produse?tip=categorie (filtrare la nivel de server) ---
+app.get("/produse", async function (req, res) {
+    try {
+        if (!obGlobal.categorii.length) {
+            await citesteEnumuri();
+        }
+        const tip = req.query.tip;
+        if (tip && !obGlobal.categorii.includes(tip)) {
+            afisareEroare(res, 404);
+            return;
+        }
+        const rezultat = tip
+            ? await client.query("SELECT * FROM produse WHERE categorie_mare = $1 ORDER BY id", [tip])
+            : await client.query("SELECT * FROM produse ORDER BY id");
+        res.render("pagini/produse", {
+            produse: rezultat.rows,
+            tip: tip || "toate",
+            categorii: obGlobal.categorii,
+            game: obGlobal.game,
+            ip: req.ip
+        });
+    } catch (err) {
+        console.log(err);
+        afisareEroare(res, null, "Eroare la baza de date", "Nu am putut citi produsele din baza de date. Verifică dacă PostgreSQL pornit și dacă ai rulat bd/baza_de_date.sql.");
+    }
+});
+
+// --- Pagina unui produs: /produs/3 ---
+app.get("/produs/:id", async function (req, res) {
+    if (!/^\d+$/.test(req.params.id)) {
+        afisareEroare(res, 404);
+        return;
+    }
+    try {
+        const rezultat = await client.query("SELECT * FROM produse WHERE id = $1", [req.params.id]);
+        if (rezultat.rowCount == 0) {
+            afisareEroare(res, 404, "Produsul nu există", "Nu am găsit niciun produs cu acest identificator.");
+            return;
+        }
+        res.render("pagini/produs", { prod: rezultat.rows[0], ip: req.ip });
+    } catch (err) {
+        console.log(err);
+        afisareEroare(res);
+    }
 });
 
 // --- Orice cerere pentru un fisier .ejs => 400 Bad Request ---

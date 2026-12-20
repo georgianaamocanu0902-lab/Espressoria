@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <%- include("../fragmente/head") %>
+        <meta name="keywords" content="produse Espressoria, cafea boabe, cafea măcinată, căni și accesorii, ceaiuri, magazin cafea">
+        <meta name="description" content="Produsele Espressoriei: cafea boabe și măcinată, căni, accesorii și ceaiuri. Filtrează și sortează după preț, origine, cantitate sau gamă.">
+        <title>Produse – Espressoria</title>
+    </head>
+    <body>
+
+    <%- include("../fragmente/header") %>
+
+    <%
+        const cantitati = produse.map(function (p) { return p.cantitate; });
+        const minCant = cantitati.length ? Math.min.apply(null, cantitati) : 0;
+        const maxCant = cantitati.length ? Math.max.apply(null, cantitati) : 100;
+        const origini = Array.from(new Set(produse.map(function (p) { return p.origine; }))).sort();
+        const etichete = Array.from(new Set(produse.flatMap(function (p) { return p.etichete ? p.etichete.split(","): []; }))).sort();
+    %>
+
+    <main class="pagina-simpla pagina-produse">
+        <h2>Produse<% if (tip != "toate") { %> – <%= eticheta(tip) %><% } %></h2>
+
+        <!-- filtre: nu e <form>, desi contine inputuri; totul se face din javascript -->
+        <section id="filtre">
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-nume" class="form-label">Nume produs</label>
+                    <input type="text" id="inp-nume" class="form-control" placeholder="ex: ceai, cafea">
+                    <div class="invalid-feedback">Numele poate conține doar litere, spații și cratimă (fără cifre).</div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-cantitate" class="form-label">Cantitate maximă (g / ml)</label>
+                    <div class="rand-range">
+                        <span><%= minCant %></span>
+                        <input type="range" class="form-range" id="inp-cantitate" min="<%= minCant %>" max="<%= maxCant %>" step="10" value="<%= maxCant %>">
+                        <span><%= maxCant %> (<b id="val-cantitate"><%= maxCant %></b>)</span>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-origine" class="form-label">Origine</label>
+                    <input type="text" id="inp-origine" class="form-control" list="lista-origini" placeholder="alege sau scrie o țară">
+                    <datalist id="lista-origini">
+                        <% for (const o of origini) { %><option value="<%= o %>"><% } %>
+                    </datalist>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4">
+                    <span class="titlu-filtru d-block">Gamă</span>
+                    <div class="btn-group flex-wrap" role="group" aria-label="Gamă">
+                        <input type="radio" class="btn-check" name="gama" id="gama-toate" value="toate" checked>
+                        <label class="btn btn-outline-primary" for="gama-toate">Toate</label>
+                        <% for (const g of game) { %>
+                        <input type="radio" class="btn-check" name="gama" id="gama-<%= g %>" value="<%= g %>">
+                        <label class="btn btn-outline-primary" for="gama-<%= g %>"><%= eticheta(g) %></label>
+                        <% } %>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="sel-data" class="form-label">Adăugat în ofertă</label>
+                    <select id="sel-data" class="form-select">
+                        <option value="oricare" selected>oricând</option>
+                        <option value="luna">în ultima lună</option>
+                        <option value="6luni">în ultimele 6 luni</option>
+                        <option value="vechi">acum mai mult de 6 luni</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="sel-pret" class="form-label">Preț (RON) – ține Cmd/Ctrl pentru mai multe</label>
+                    <select id="sel-pret" class="form-select" multiple size="4">
+                        <option value="0-30">0 – 30</option>
+                        <option value="30-60">30 – 60</option>
+                        <option value="60-100">60 – 100</option>
+                        <option value="100-200">100 – 200</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-lg-8">
+                    <span class="titlu-filtru d-block">Etichete (nimic bifat = toate)</span>
+                    <div class="d-flex flex-wrap gap-2">
+                        <% etichete.forEach(function (e, i) { %>
+                        <input type="checkbox" class="btn-check" name="eticheta" id="et-<%= i %>" value="<%= e %>">
+                        <label class="btn btn-outline-secondary btn-sm" for="et-<%= i %>"><%= e %></label>
+                        <% }); %>
+                    </div>
+                    <div class="mt-2">
+                        <input type="checkbox" class="btn-check" id="ch-cadou">
+                        <label class="btn btn-outline-primary btn-sm" for="ch-cadou"><i class="bi bi-gift"></i> Doar cu ambalaj de cadou</label>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-4">
+                    <div class="form-floating">
+                        <textarea id="inp-descriere" class="form-control" placeholder="Cuvinte cheie"></textarea>
+                        <label for="inp-descriere">Descriere: +cuvânt (apare), -cuvânt (nu apare)</label>
+                        <div class="invalid-feedback">Scrie cuvinte separate prin spațiu, fiecare cu + sau - în față (ex: +ciocolata -fructat).</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button type="button" id="btn-filtreaza" class="btn btn-primary"><i class="bi bi-funnel"></i><span class="d-none d-md-inline"> Filtrează</span></button>
+                <button type="button" id="btn-sort-asc" class="btn btn-secondary" title="Sortare crescătoare (preț, apoi origine)"><i class="bi bi-sort-numeric-down"></i><span class="d-none d-md-inline"> Crescător</span></button>
+                <button type="button" id="btn-sort-desc" class="btn btn-secondary" title="Sortare descrescătoare (preț, apoi origine)"><i class="bi bi-sort-numeric-up"></i><span class="d-none d-md-inline"> Descrescător</span></button>
+                <button type="button" id="btn-calculeaza" class="btn btn-primary" title="Media prețurilor produselor afișate"><i class="bi bi-calculator"></i><span class="d-none d-md-inline"> Calculează</span></button>
+                <button type="button" id="btn-reseteaza" class="btn btn-secondary"><i class="bi bi-arrow-counterclockwise"></i><span class="d-none d-md-inline"> Resetează</span></button>
+            </div>
+        </section>
+
+        <p id="fara-rezultate" class="d-none">Niciun produs nu corespunde filtrelor.</p>
+
+        <section id="produse-lista" class="lista-produse">
+            <% for (const p of produse) { %>
+            <article id="articol_<%= p.id %>" class="produs <%= p.categorie_mare %>"
+                     data-nume="<%= p.nume %>" data-descriere="<%= p.descriere %>" data-pret="<%= p.pret %>"
+                     data-cantitate="<%= p.cantitate %>" data-origine="<%= p.origine %>" data-gama="<%= p.gama %>"
+                     data-etichete="<%= p.etichete %>" data-cadou="<%= p.ambalaj_cadou %>" data-data="<%= dataIso(p.data_adaugare) %>">
+                <h3><a href="/produs/<%= p.id %>"><%= p.nume %></a></h3>
+                <p class="categorie">Categorie: <%= eticheta(p.categorie_mare) %></p>
+                <div class="descriere-imagine">
+                    <p><%= p.descriere %></p>
+                    <img src="<%= p.imagine %>" alt="<%= p.nume %>" title="<%= p.nume %>">
+                </div>
+                <ul>
+                    <li>Preț: <b><%= Number(p.pret).toFixed(2) %> RON</b></li>
+                    <li>Cantitate: <%= p.cantitate %> g/ml</li>
+                    <li>Origine: <%= p.origine %></li>
+                    <li>Etichete: <%= (p.etichete || "").split(",").join(", ") %></li>
+                    <li>Adăugat în ofertă: <time datetime="<%= dataIso(p.data_adaugare) %>"><%= formatData(p.data_adaugare) %></time></li>
+                    <li>Ambalaj de cadou: <%= p.ambalaj_cadou ? "da" : "nu" %></li>
+                </ul>
+            </article>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer") %>
+
+    <script src="/resurse/js/produse.js"></script>
+    </body>
+</html>

@@ -23,13 +23,24 @@
             </li>
             <li><div class="optiune"><i class="fa-solid fa-mug-saucer"></i><span class="text-meniu">Cafeneaua</span></div>
                 <ul>
-                    <li><a href="/meniu">Meniu</a></li>
                     <li><a href="/galerie">Galerie foto</a></li>
                     <li><a href="/despre">Povestea noastră</a></li>
-                    <li><a href="/magazin">Magazin</a></li>
                 </ul>
             </li>
-            <li><a href="/contact"><i class="fa-solid fa-users"></i><span class="text-meniu">Despre și contact</span></a></li>
+            <li><a href="/produse"><i class="fa-solid fa-bag-shopping"></i><span class="text-meniu">Produse</span></a>
+                <ul>
+                    <li><a href="/produse">Toate</a></li>
+                    <% for (const categ of (locals.categorii || [])) { %>
+                    <li><a href="/produse?tip=<%= categ %>"><%= eticheta(categ) %></a></li>
+                    <% } %>
+                </ul>
+            </li>
+            <li><a href="/despre"><i class="fa-solid fa-users"></i><span class="text-meniu">Despre și contact</span></a></li>
         </ul>
     </nav>
+    <!-- comutator tema light / dark (switch bootstrap); alegerea se memoreaza in localStorage -->
+    <div class="form-check form-switch" id="comutator-tema" title="Schimbă tema (luminoasă / întunecată)">
+        <input class="form-check-input" type="checkbox" role="switch" id="sw-tema" aria-label="Tema întunecată">
+        <label class="form-check-label" for="sw-tema"><i class="bi bi-sun-fill" id="icon-tema"></i></label>
+    </div>
 </header>
